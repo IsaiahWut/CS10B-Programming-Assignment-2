@@ -1,0 +1,129 @@
+ the only cout statements within our Date member functions should be:
+ - "invalid date" warnings in the constructors
+ - in your two print functions
+
+ 1st step - make the constructors
+ 2nd step - make the functions
+
+1st constructor - done
+2nd constructor - done
+    given month number, day, year. ALL INTS
+    if any of the arguments are invalid, ig if year is before 2000, year gets default to 2000
+    then make the Date as close as possible to the arguments provided
+        If it is invalid, output a statement to the user that it is invalid
+    
+3rd constructor - 
+    given month name, day, year
+    if the month name is not a string type, or is not a valid month name, 
+        output Invalid month name: Date was set to 1/1/2000 (new line)
+
+    if the day argument is invalid for the given month (but the month is valid) 
+    constructor will handle this error in the same way as the last one:
+        output INvalid day: Date was set to 1/1/2000 (new line) // im assuming
+
+    the constructor will recognize both lowercase and uppercase - (done i think)
+        just take the string, and change it to lowercase or uppercase, and then check that
+
+printNumeric - 
+    void function
+    output (cout) to the console a date exactly in the format
+        3/15/2012
+    just numbers
+    NO ENDLINE
+
+printAlpha - 
+    void function
+    output (cout) to the console a date exactly in the format  
+        March 15, 2012
+    The first letter of the month is uppercase, month name printed in full (no abbreviations)
+    NO ENDLINE
+
+isLeap -
+    bool type
+    returns true if the year passed in is a leap year, false if otherwise
+        (year % 4 == 0 ) implies a leap year
+        except (year % 100 == 0) implies NOT leap year
+        except (year % 400 == 0) implies leap year
+        LOOK at old notebook for the code on this
+
+daysPerMonth -
+    int type
+    returns number of days allowed in a given month
+    two parameters (month, year)
+        uses leap year function to know if year is a leap year or not  
+        if the user inputs february, we need to check if that year was a leap year
+            if it is, then we know that it is 29 days, and not 28
+        we just check the month, see what is the numerical month equivalent, then output the number of days in that month
+
+name -
+    string return type
+    returns the name of a given month
+    1 parameter
+    if given 12, returns string December
+
+number -
+    int return type
+    returns the number of a given named month
+    1 parameter
+    if given "March", returns 3
+
+Need to figure out how and when I use those print statements.
+also need to figure out what to do for the constructors and how the data is initialized.
+    do i use the print functions in them, or just cout stuff
+
+
+setters vs getters on quiz2
+
+(setter) mutator - changes something, changes the code
+(getter) accessor - gets a value, or returns something
+
+void printNumeric() const
+
+IF IT IS INVALID, MONTH GETS SET TO 1/1/2000
+
+/* parameterized constructor: month name, day, year
+      - e.g. (December, 15, 2012) will construct the date December 15th, 2012
+
+       If the constructor is unable to recognize the string argument as a valid month name,
+       then it will issue a console error message: 
+
+       Invalid month name: the Date was set to 1/1/2000.
+       (with a newline at the end).
+ 
+       If the day argument is invalid for the given month (but the month name was valid),
+       then the constructor will handle this error in the same manner as the other
+       parameterized constructor. 
+
+       This constructor will recognize both "december" and "December"
+       as month name.
+   */
+
+   if(isLeapYear(y)){
+      // leap year cout variant
+      if((d > 29) || (m > 12) || (y < 2000)){
+         cout << "Invalid date values: Date corrected to " << month << "/" << day << "/" << year << "." << endl; 
+      }
+      else{
+         day = d;
+         month = m;
+         year = y;
+      }
+   }
+   else{
+      // regular cout 
+      if((d > 31) || (m > 12) || (y < 2000)){
+            cout << "Invalid date values: Date corrected to " << month << "/" << day << "/" << year << "." << endl; 
+      }
+      else{
+         day = d;
+         month = m;
+         year = y;
+      }
+   }
+
+   we check if everything is valid, if they are valid, then we set them to the default values
+   later when we are checking, we can check if the varaibles are set to their default values
+   if they are the default values, then we will output the Invalid Input statement
+   because we know the only way to get that statement is if you have init Variables set
+
+   to know if the day is valid or not, we need to check the year and the month to determine if its a leap year

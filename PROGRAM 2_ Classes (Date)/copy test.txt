@@ -1,0 +1,83 @@
+problems:
+the month is getting returned in lowercase (seems like a constructor 1 problem so far)
+
+the month is not getting outputted
+the month int is a garbage value
+
+if 
+
+
+    constructor int
+    // if(m == 2){
+      //    if(isLeap(y)){
+      //       if(d > 29){
+      //          day = 29;
+      //          validD = false;
+      //       }
+      //       else if(d < 1){
+      //          day = 1;
+      //          validD = false;
+      //       }
+      //    }
+      //    else{
+      //       if(d > 28){
+      //          day = 28;
+      //          validD = false;
+      //       }
+      //       else if(d < 1){
+      //          day = 1;
+      //          validD = false;
+      //       }
+      //    }
+      // }
+      // else{
+      //    if(d > 31){
+      //       day = 31;
+      //       validD = false;
+      //    }
+      //    else if(d < 1){
+      //       day = 1;
+      //       validD = false;
+      //    }
+      // }
+
+
+
+
+
+
+
+
+
+        // if(monthInt == 2){
+         //    if(isLeap(y)){
+         //       if(d > 29){
+         //          day = 29;
+         //          validD = false;
+         //       }
+         //       else if(d < 1){
+         //          day = 1;
+         //          validD = false;
+         //       }
+         //    }
+         //    else{
+         //       if(d > 28){
+         //          day = 28;
+         //          validD = false;
+         //       }
+         //       else if(d < 1){
+         //          day = 1;
+         //          validD = false;
+         //       }
+         //    }
+         // }
+         // else{
+         //    if(d > 31){
+         //       day = 31;
+         //       validD = false;
+         //    }
+         //    else if(d < 1){
+         //       day = 1;
+         //       validD = false;
+         //    }
+         // }
